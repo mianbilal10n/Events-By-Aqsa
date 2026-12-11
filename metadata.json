@@ -1,0 +1,8 @@
+{
+  "name": "Events by Aqsa",
+  "description": "Complete event planning, wedding management, and celebration design by Events by Aqsa. Thoughtfully planned, beautifully celebrated.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

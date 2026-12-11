@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #541C32;
+  --color-wine: #702A42;
+  --color-champagne: #C6A46A;
+  --color-soft-gold: #E5D3A5;
+  --color-ivory: #FAF7F0;
+  --color-cream: #FFFDF8;
+  --color-dusty-rose: #D8B2B5;
+  --color-beige: #E9DFD0;
+  --color-espresso: #28201E;
+  --color-taupe: #796D67;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #28201E;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF7F0;
+    color: #28201E;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] .font-urdu-adaptive {
+    font-family: var(--font-urdu), var(--font-sans);
+    line-height: 2;
+  }
+
+  h1, h2, h3, .font-display-serif {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-luxury {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+/* Marquee animation */
+@keyframes eba-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes eba-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-eba-marquee {
+  animation: eba-marquee 42s linear infinite;
+}
+
+[dir="rtl"] .animate-eba-marquee {
+  animation: eba-marquee-rtl 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-eba-marquee {
+  animation-play-state: paused;
+}
+
+/* Gentle 6-second floating WhatsApp bounce */
+@keyframes eba-gentle-bounce {
+  0%, 84%, 100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-7px);
+  }
+  95% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-eba-bounce {
+  animation: eba-gentle-bounce 6s ease-in-out infinite;
+}
+
+/* Outlined editorial text for Marquee */
+.text-outline-champagne {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(198, 164, 106, 0.72);
+}
+
+.text-outline-burgundy {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(84, 28, 50, 0.35);
+}
+
+/* Custom scrollbar hidden for horizontal gallery rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-eba-marquee,
+  .animate-eba-bounce {
+    animation: none !important;
+  }
+}
